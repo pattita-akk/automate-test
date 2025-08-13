@@ -1,0 +1,128 @@
+{
+	"info": {
+		"_postman_id": "3d4b9a45-89c2-4031-99c9-bf422cc5490c",
+		"name": "automate3",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15767180"
+	},
+	"item": [
+		{
+			"name": "TC_1: Get user profile success",
+			"item": [
+				{
+					"name": "/users/{id}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Verify response body is correct\", function () {",
+									"    pm.expect(jsonData.data.id).to.eql(12);",
+									"    pm.expect(jsonData.data.email).to.eql(\"rachel.howell@reqres.in\");",
+									"    pm.expect(jsonData.data.first_name).to.eql(\"Rachel\");",
+									"    pm.expect(jsonData.data.last_name).to.eql(\"Howell\");",
+									"    pm.expect(jsonData.data.avatar).to.eql(\"https://reqres.in/img/faces/12-image.jpg\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "x-api-key",
+								"value": "reqres-free-v1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://reqres.in/api/users/12",
+							"protocol": "https",
+							"host": [
+								"reqres",
+								"in"
+							],
+							"path": [
+								"api",
+								"users",
+								"12"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "To verify get user profile api will return correct data when trying to get profile of existing user"
+		},
+		{
+			"name": "TC_2: Get user profile but user not found",
+			"item": [
+				{
+					"name": "/users/{id}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"var jsonData = pm.response.text();",
+									"",
+									"pm.test(\"Verify response body is correct\", function () {",
+									"    pm.expect(jsonData).to.eql(\"{}\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "x-api-key",
+								"value": "reqres-free-v1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://reqres.in/api/users/1234",
+							"protocol": "https",
+							"host": [
+								"reqres",
+								"in"
+							],
+							"path": [
+								"api",
+								"users",
+								"1234"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "To verify get user profile api will return 404 not found when trying to get exist profile of not existing user"
+		}
+	]
+}
